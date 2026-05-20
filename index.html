@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Object Methods - Presentation</title>
+    
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css" id="theme">
+    
+    <!-- Highlight.js Theme for Code blocks -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/atom-one-dark.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Pyidaungsu / Padauk -->
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Styles for Presentation */
+        :root {
+            --primary-color: #F7DF1E; /* JS Yellow */
+            --secondary-color: #38BDF8;
+            --text-color: #F8FAFC;
+            --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        body, .reveal {
+            font-family: 'Padauk', Arial, sans-serif !important;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+        }
+
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+            font-family: 'Padauk', Arial, sans-serif !important;
+            text-transform: none;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .reveal h1 { font-size: 3em; }
+        .reveal h2 { font-size: 2.2em; color: var(--secondary-color); }
+        .reveal h3 { font-size: 1.6em; color: #fff; }
+        .reveal p, .reveal li { font-size: 1.2em; line-height: 1.6; }
+
+        /* Code Block Styling */
+        .reveal pre {
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border-radius: 8px;
+            font-size: 0.65em;
+        }
+        .reveal pre code {
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+        }
+
+        /* Highlight Text */
+        .hl {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Custom Box */
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: left;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Layout utilities */
+        .flex-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .flex-item {
+            flex: 1;
+        }
+
+        /* List styling */
+        .reveal ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .reveal ul li::before {
+            content: '👉';
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title -->
+            <section data-transition="zoom">
+                <i class="fa-brands fa-js" style="font-size: 100px; color: #F7DF1E; margin-bottom: 20px;"></i>
+                <h1>JavaScript Object Methods</h1>
+                <h3>Object Method များအကြောင်း ပြည့်ပြည့်စုံစုံ</h3>
+                <p style="margin-top: 50px; font-size: 1em; color: #ccc;">A Comprehensive Guide in Myanmar Language</p>
+            </section>
+
+            <!-- Slide 2: Welcome -->
+            <section data-transition="slide">
+                <h2><i class="fa-solid fa-hand-wave"></i> ကြိုဆိုပါတယ်</h2>
+                <div class="info-box fragment">
+                    <p>ဒီ Presentation မှာ JavaScript ရဲ့ အရေးအကြီးဆုံး အခန်းကဏ္ဍတစ်ခုဖြစ်တဲ့ <strong>Object</strong> တွေအကြောင်းနဲ့၊ Object တွေကို စီမံခန့်ခွဲတဲ့ <strong>Built-in Methods</strong> တွေကို အသေးစိတ် လေ့လာသွားမှာ ဖြစ်ပါတယ်။</p>
+                </div>
+            </section>
+
+            <!-- Slide 3: Agenda -->
+            <section>
+                <h2><i class="fa-solid fa-list-check"></i> မာတိကာ (Agenda)</h2>
+                <ul>
+                    <li class="fragment">Object ဆိုတာဘာလဲ?</li>
+                    <li class="fragment">Object တည်ဆောက်နည်းများ</li>
+                    <li class="fragment">Properties များကို အသုံးပြုခြင်း</li>
+                    <li class="fragment">Built-in Object Methods (၁၅) မျိုး အသေးစိတ်</li>
+                    <li class="fragment">အကောင်းဆုံး အသုံးပြုနည်းများ (Best Practices)</li>
+                </ul>
+            </section>
+
+            <!-- Slide 4: Intro to Object -->
+            <section data-auto-animate>
+                <h2>Object ဆိုတာ ဘာလဲ?</h2>
+                <p>JavaScript မှာ <span class="hl">Object</span> ဆိုတာ ဒေတာတွေကို စနစ်တကျ စုစည်းသိမ်းဆည်းပေးတဲ့ Data Structure တစ်ခုဖြစ်ပါတယ်။</p>
+                <p class="fragment">တကယ့် လက်တွေ့ကမ္ဘာက အရာဝတ္ထုတွေ (ဥပမာ - ကား၊ လူ၊ ဖုန်း) လိုမျိုး သူ့မှာ <strong>ဝိသေသလက္ခဏာ (Properties)</strong> နဲ့ <strong>လုပ်ဆောင်ချက် (Methods)</strong> တွေ ပါဝင်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 5: Key Value Pairs -->
+            <section data-auto-animate>
+                <h2>Key-Value Pairs ဖွဲ့စည်းပုံ</h2>
+                <div class="info-box">
+                    <p>Object တစ်ခုကို <strong>Key</strong> (နာမည်) နဲ့ <strong>Value</strong> (တန်ဖိုး) တွဲလျက် ပုံစံနဲ့ သိမ်းဆည်းပါတယ်။</p>
+                </div>
+                <pre class="fragment"><code class="language-javascript">
+const person = {
+    name: "Aung Aung",  // name -> Key, "Aung Aung" -> Value
+    age: 25,            // age -> Key, 25 -> Value
+    isStudent: true     // isStudent -> Key, true -> Value
+};
+                </code></pre>
+            </section>
+
+            <!-- Slide 6: Properties vs Methods -->
+            <section>
+                <h2>Properties နှင့် Methods</h2>
+                <div class="flex-container">
+                    <div class="flex-item fragment info-box" style="border-left-color: #38BDF8;">
+                        <h3 style="color: #38BDF8;"><i class="fa-solid fa-tag"></i> Properties</h3>
+                        <p>Object ရဲ့ အချက်အလက် (Data) တွေကို ဆိုလိုပါတယ်။ (ဥပမာ- အရောင်၊ အမည်)</p>
+                    </div>
+                    <div class="flex-item fragment info-box" style="border-left-color: #F472B6;">
+                        <h3 style="color: #F472B6;"><i class="fa-solid fa-person-running"></i> Methods</h3>
+                        <p>Object က လုပ်ဆောင်နိုင်တဲ့ Function တွေကို ဆိုလိုပါတယ်။ (ဥပမာ- ပြေးသည်၊ စားသည်)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Creating Objects Intro -->
+            <section data-transition="slide-in fade-out">
+                <h2>Object တည်ဆောက်နည်းများ</h2>
+                <p>JavaScript မှာ Object တွေကို နည်းလမ်းအမျိုးမျိုးနဲ့ တည်ဆောက်နိုင်ပါတယ်။ အဓိက နည်းလမ်း (၃) ခုကတော့ -</p>
+                <ul>
+                    <li class="fragment">1. Object Literal</li>
+                    <li class="fragment">2. <code style="color:var(--primary-color)">new Object()</code> Syntax</li>
+                    <li class="fragment">3. Constructor Functions</li>
+                </ul>
+            </section>
+
+            <!-- Slide 8: Object Literal -->
+            <section>
+                <h2>1. Object Literal နည်းလမ်း</h2>
+                <p>ဒါကတော့ အလွယ်ကူဆုံးနဲ့ အသုံးအများဆုံး နည်းလမ်းဖြစ်ပါတယ်။ <code>{}</code> တွန့်ကွင်းတွေကို အသုံးပြုပါတယ်။</p>
+                <pre class="fragment"><code class="language-javascript">
+// Object Literal ဖြင့် တည်ဆောက်ခြင်း
+const car = {
+    brand: "Toyota",
+    model: "Camry",
+    year: 2023,
+    startEngine: function() {
+        console.log("Vroom Vroom!");
+    }
+};
+                </code></pre>
+            </section>
+
+            <!-- Slide 9: new Object() -->
+            <section>
+                <h2>2. <code>new Object()</code> နည်းလမ်း</h2>
+                <p>Built-in Object constructor ကို အသုံးပြုပြီး တည်ဆောက်တာ ဖြစ်ပါတယ်။ (လက်တွေ့မှာ သုံးတာ နည်းပါတယ်။)</p>
+                <pre class="fragment"><code class="language-javascript">
+const user = new Object();
+
+// ပြီးမှ Properties တွေ ထပ်ထည့်ခြင်း
+user.name = "Su Su";
+user.age = 22;
+user.sayHi = function() {
+    return "Hello!";
+};
+                </code></pre>
+            </section>
+
+            <!-- Slide 10: Constructor Function -->
+            <section>
+                <h2>3. Constructor Function</h2>
+                <p>ပုံစံတူ Object အများကြီးကို အလွယ်တကူ တည်ဆောက်ချင်တဲ့အခါ အသုံးပြုပါတယ်။</p>
+                <pre class="fragment"><code class="language-javascript">
+function Person(firstName, lastName) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+}
+
+const person1 = new Person("Kyaw", "Kyaw");
+const person2 = new Person("Mya", "Mya");
+
+console.log(person1.firstName); // "Kyaw"
+                </code></pre>
+            </section>
+
+            <!-- Slide 11: Accessing Data (Dot Notation) -->
+            <section>
+                <h2>အချက်အလက်များကို ရယူခြင်း (Dot Notation)</h2>
+                <p>Object ထဲက Data တွေကို ယူသုံးဖို့ အလွယ်ဆုံးနည်းက <span class="hl">Dot (.) Notation</span> ဖြစ်ပါတယ်။</p>
+                <pre class="fragment"><code class="language-javascript">
+const book = { title: "JavaScript Basics", pages: 300 };
+
+// Dot Notation ဖြင့် ရယူခြင်း
+console.log(book.title); // Output: "JavaScript Basics"
+console.log(book.pages); // Output: 300
+                </code></pre>
+            </section>
+
+            <!-- Slide 12: Accessing Data (Bracket Notation) -->
+            <section>
+                <h2>အချက်အလက်များကို ရယူခြင်း (Bracket Notation)</h2>
+                <p><span class="hl">Bracket <code>[]</code> Notation</span> ကိုတော့ Key နာမည်က Dynamic ဖြစ်နေတဲ့အခါ (သို့) Space တွေ ပါနေတဲ့အခါ သုံးပါတယ်။</p>
+                <pre class="fragment"><code class="language-javascript">
+const book = { "book title": "Advanced JS", pages: 450 };
+
+// Space ပါနေရင် Dot နဲ့ ခေါ်လို့မရပါ
+// console.log(book.book title); // Error 
+
+// Bracket Notation သုံးရပါမယ်
+console.log(book["book title"]); // Output: "Advanced JS"
+
+let propertyName = "pages";
+console.log(book[propertyName]); // Output: 450
+                </code></pre>
+            </section>
+
+            <!-- Slide 13: Modifying Properties -->
+            <section>
+                <h2>Property များ ထပ်ထည့်ခြင်း နှင့် ပြင်ဆင်ခြင်း</h2>
+                <p>ရှိပြီးသား Property ကို ပြင်ချင်ရင်ဖြစ်ဖြစ်၊ အသစ်ထည့်ချင်ရင်ဖြစ်ဖြစ် အလွယ်တကူ လုပ်နိုင်ပါတယ်။</p>
+                <pre class="fragment"><code class="language-javascript">
+const phone = { brand: "Apple", model: "iPhone 13" };
+
+// အသစ် ထပ်ထည့်ခြင်း
+phone.color = "Black"; 
+
+// ရှိပြီးသားကို ပြင်ဆင်ခြင်း
+phone.model = "iPhone 15 Pro"; 
+
+console.log(phone); 
+// {brand: 'Apple', model: 'iPhone 15 Pro', color: 'Black'}
+                </code></pre>
+            </section>
+
+            <!-- Slide 14: Deleting Properties -->
+            <section>
+                <h2>Property များကို ဖျက်ခြင်း</h2>
+                <p>Object ထဲက Data တွေကို ဖျက်ချင်ရင် <span class="hl">delete</span> keyword ကို အသုံးပြုရပါတယ်။</p>
+                <pre class="fragment"><code class="language-javascript">
+const employee = { name: "Tun Tun", salary: 500000, role: "Dev" };
+
+// 'salary' property ကို ဖျက်မည်
+delete employee.salary;
+
+console.log(employee);
+// { name: "Tun Tun", role: "Dev" } // salary မပါတော့ပါ
+                </code></pre>
+            </section>
+
+            <!-- Slide 15: What are Built-in Methods? -->
+            <section data-transition="zoom">
+                <h2>Built-in Object Methods ဆိုတာဘာလဲ?</h2>
+                <div class="info-box">
+                    <p>JavaScript ကနေ Object တွေကို ပိုမိုလွယ်ကူစွာ စီမံခန့်ခွဲနိုင်ဖို့ (Manipulation လုပ်ဖို့) ကြိုတင်ရေးသားပေးထားတဲ့ <strong>အသင့်သုံး Functions</strong> တွေ ဖြစ်ပါတယ်။</p>
+                </div>
+                <p class="fragment"><i class="fa-solid fa-lightbulb" style="color:var(--primary-color)"></i> နောက် Slide တွေမှာ အသုံးအများဆုံး Method (၁၅) ခုကို ဆက်လက်လေ့လာပါမယ်။</p>
+            </section>
+
+            <!-- Slide 16: Why use Built-in Methods? -->
+            <section>
+                <h2>ဘာကြောင့် Built-in Methods တွေ သုံးရတာလဲ?</h2>
+                <ul>
+                    <li class="fragment">Object ထဲက Keys တွေ, Values တွေကို လွယ်လွယ်ထုတ်ယူချင်လို့။</li>
+                    <li class="fragment">Object တွေကို ပေါင်းချင် (Merge), ပွားချင် (Clone) လို့။</li>
+                    <li class="fragment">Object ကို သူများ ပြင်လို့မရအောင် လော့ချ (Freeze/Seal) ထားချင်လို့။</li>
+                    <li class="fragment">Code ရေးရတာ ပိုတိုပြီး၊ ပိုရှင်းလင်းသွားလို့ ဖြစ်ပါတယ်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 17: 1. Object.keys() Intro -->
+            <section data-auto-animate>
+                <h2>1. Object.keys()</h2>
+                <p>Object တစ်ခုထဲမှာရှိတဲ့ <span class="hl">Key (နာမည်) တွေကိုပဲ သီးသန့်</span> Array တစ်ခုအနေနဲ့ ဆွဲထုတ်ပေးတဲ့ Method ဖြစ်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 18: 1. Object.keys() Example -->
+            <section data-auto-animate>
+                <h2>1. Object.keys() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+const user = {
+    name: "Zaw Zaw",
+    age: 30,
+    city: "Yangon"
+};
+
+const keys = Object.keys(user);
+
+console.log(keys); 
+// Output: ["name", "age", "city"]
+                </code></pre>
+                <p class="fragment" style="font-size: 0.9em;">Loop (ဥပမာ- forEach) ပတ်ပြီး Keys တွေကို အလွယ်တကူ အသုံးပြုနိုင်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 19: 2. Object.values() Intro -->
+            <section data-auto-animate>
+                <h2>2. Object.values()</h2>
+                <p>Object တစ်ခုထဲမှာရှိတဲ့ <span class="hl">Value (တန်ဖိုး) တွေကိုပဲ သီးသန့်</span> Array တစ်ခုအနေနဲ့ ဆွဲထုတ်ပေးတဲ့ Method ဖြစ်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 20: 2. Object.values() Example -->
+            <section data-auto-animate>
+                <h2>2. Object.values() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+const scores = {
+    math: 90,
+    english: 85,
+    science: 95
+};
+
+const values = Object.values(scores);
+
+console.log(values); 
+// Output: [90, 85, 95]
+                </code></pre>
+                <p class="fragment" style="font-size: 0.9em;">Values တွေချည်းပဲ ယူပြီး Total ပေါင်းတာမျိုးတွေမှာ သုံးလို့ကောင်းပါတယ်။</p>
+            </section>
+
+            <!-- Slide 21: 3. Object.entries() Intro -->
+            <section data-auto-animate>
+                <h2>3. Object.entries()</h2>
+                <p>Object ထဲက <span class="hl">[Key, Value] အတွဲလိုက်ကို Array အသေးလေးတွေ</span> အဖြစ် ပြောင်းပြီး၊ Array အကြီး တစ်ခုအနေနဲ့ ပြန်ထုတ်ပေးပါတယ်။</p>
+            </section>
+
+            <!-- Slide 22: 3. Object.entries() Example -->
+            <section data-auto-animate>
+                <h2>3. Object.entries() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+const user = {
+    id: 101,
+    role: "Admin"
+};
+
+const entries = Object.entries(user);
+
+console.log(entries); 
+// Output: [ ["id", 101], ["role", "Admin"] ]
+                </code></pre>
+                <p class="fragment" style="font-size: 0.9em;"><code>for...of</code> loop ဖြင့် တွဲသုံးရန် အလွန်အဆင်ပြေပါတယ်။</p>
+            </section>
+
+            <!-- Slide 23: 4. Object.assign() Intro -->
+            <section data-auto-animate>
+                <h2>4. Object.assign()</h2>
+                <p>Object တွေကို <strong>ပေါင်းစပ်ဖို့ (Merge)</strong> သို့မဟုတ် <strong>ပွားဖို့ (Clone)</strong> အသုံးပြုပါတယ်။</p>
+                <div class="info-box fragment">
+                    <p>Syntax: <code>Object.assign(target, ...sources)</code></p>
+                </div>
+            </section>
+
+            <!-- Slide 24: 4. Object.assign() Cloning -->
+            <section data-auto-animate>
+                <h2>Object.assign() ဖြင့် Clone လုပ်ခြင်း</h2>
+                <pre><code class="language-javascript">
+const original = { a: 1, b: 2 };
+
+// Empty object {} ထဲကို original ကို ကူးထည့်လိုက်ခြင်း
+const clone = Object.assign({}, original);
+
+console.log(clone); // { a: 1, b: 2 }
+
+// Reference မတူတော့ပါ
+console.log(original === clone); // false
+                </code></pre>
+            </section>
+
+            <!-- Slide 25: 4. Object.assign() Merging -->
+            <section>
+                <h2>Object.assign() ဖြင့် Merge လုပ်ခြင်း</h2>
+                <pre><code class="language-javascript">
+const obj1 = { a: 1 };
+const obj2 = { b: 2, c: 3 };
+const obj3 = { c: 4 }; // Key တူနေရင် နောက်ကောင်က overwrite လုပ်မယ်
+
+const merged = Object.assign({}, obj1, obj2, obj3);
+
+console.log(merged); 
+// Output: { a: 1, b: 2, c: 4 }
+                </code></pre>
+            </section>
+
+            <!-- Slide 26: 5. Object.freeze() Intro -->
+            <section data-auto-animate>
+                <h2>5. Object.freeze()</h2>
+                <p>Object ကို လုံးဝ <strong>အသေ (Freeze)</strong> လိုက်တာပါ။</p>
+                <ul>
+                    <li class="fragment">အသစ်ထပ်ထည့်လို့ မရတော့ပါဘူး။</li>
+                    <li class="fragment">ရှိပြီးသားကို ဖျက်လို့ မရတော့ပါဘူး။</li>
+                    <li class="fragment">တန်ဖိုး (Value) တွေကို ပြင်လို့ လုံးဝ မရတော့ပါဘူး။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 27: 5. Object.freeze() Example -->
+            <section data-auto-animate>
+                <h2>5. Object.freeze() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+const config = { apiURL: "https://api.com", port: 8080 };
+
+Object.freeze(config);
+
+config.port = 3000; // ပြင်လို့ မရပါ (Silent ignore)
+config.newKey = "test"; // ထည့်လို့ မရပါ
+delete config.apiURL; // ဖျက်လို့ မရပါ
+
+console.log(config); 
+// { apiURL: "https://api.com", port: 8080 } (မူလအတိုင်း)
+                </code></pre>
+            </section>
+
+            <!-- Slide 28: Object.freeze() Shallow -->
+            <section>
+                <h2>Object.freeze() ၏ သတိပြုရန်</h2>
+                <div class="info-box">
+                    <p><code>Object.freeze()</code> သည် <strong>Shallow Freeze</strong> သာ ဖြစ်ပါတယ်။ Object ထဲမှာ နောက်ထပ် Object (Nested Object) ပါနေရင် အဲ့ဒီ Nested Object ကိုတော့ ပြင်လို့ ရနေပါသေးတယ်။</p>
+                </div>
+                <p class="fragment" style="color: #F472B6;">(Deep freeze လုပ်ချင်ရင် ကိုယ်တိုင် Recursive function ရေးရပါမယ်။)</p>
+            </section>
+
+            <!-- Slide 29: 6. Object.seal() Intro -->
+            <section data-auto-animate>
+                <h2>6. Object.seal()</h2>
+                <p>Freeze နဲ့ နည်းနည်းဆင်ပါတယ်။ သို့သော်...</p>
+                <ul>
+                    <li class="fragment">အသစ်ထပ်ထည့်လို့ မရပါ။</li>
+                    <li class="fragment">ဖျက်လို့ မရပါ။</li>
+                    <li class="fragment"><span class="hl">ရှိပြီးသား Value တွေကိုတော့ ပြင်လို့ (Update လုပ်လို့) ရပါတယ်!</span></li>
+                </ul>
+            </section>
+
+            <!-- Slide 30: 6. Object.seal() Example -->
+            <section data-auto-animate>
+                <h2>6. Object.seal() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+const user = { name: "Hla Hla", age: 20 };
+
+Object.seal(user);
+
+user.age = 21; // ရှိပြီးသားကို ပြင်လို့ ရသည် ✅
+user.job = "Dev"; // အသစ်ထည့်လို့ မရပါ ❌
+delete user.name; // ဖျက်လို့ မရပါ ❌
+
+console.log(user); 
+// { name: "Hla Hla", age: 21 }
+                </code></pre>
+            </section>
+
+            <!-- Slide 31: Freeze vs Seal -->
+            <section>
+                <h2>Freeze vs Seal နှိုင်းယှဉ်ချက်</h2>
+                <table style="width:100%; color:#fff; font-size: 0.8em;">
+                    <thead>
+                        <tr style="color:var(--primary-color)">
+                            <th>Method</th>
+                            <th>Add New?</th>
+                            <th>Delete?</th>
+                            <th>Modify Value?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Object.freeze()</strong></td>
+                            <td style="color:red">No</td>
+                            <td style="color:red">No</td>
+                            <td style="color:red">No</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Object.seal()</strong></td>
+                            <td style="color:red">No</td>
+                            <td style="color:red">No</td>
+                            <td style="color:green">Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Slide 32: 7. Object.isFrozen() -->
+            <section>
+                <h2>7. Object.isFrozen()</h2>
+                <p>Object တစ်ခုကို Freeze လုပ်ထားခြင်း ရှိ/မရှိ စစ်ဆေးပေးပါတယ်။ (Boolean return ပြန်ပေးပါတယ်။)</p>
+                <pre class="fragment"><code class="language-javascript">
+const obj = { id: 1 };
+console.log(Object.isFrozen(obj)); // false
+
+Object.freeze(obj);
+console.log(Object.isFrozen(obj)); // true
+                </code></pre>
+            </section>
+
+            <!-- Slide 33: 8. Object.isSealed() -->
+            <section>
+                <h2>8. Object.isSealed()</h2>
+                <p>Object တစ်ခုကို Seal လုပ်ထားခြင်း ရှိ/မရှိ စစ်ဆေးပေးပါတယ်။</p>
+                <pre class="fragment"><code class="language-javascript">
+const obj = { x: 10 };
+console.log(Object.isSealed(obj)); // false
+
+Object.seal(obj);
+console.log(Object.isSealed(obj)); // true
+                </code></pre>
+            </section>
+
+            <!-- Slide 34: 9. Object.create() Intro -->
+            <section data-auto-animate>
+                <h2>9. Object.create()</h2>
+                <p>ရှိပြီးသား Object တစ်ခုကို <strong>Prototype</strong> အဖြစ် သတ်မှတ်ပြီး Object အသစ်တစ်ခု တည်ဆောက်တဲ့ နည်းလမ်းဖြစ်ပါတယ်။</p>
+                <p class="fragment">Inheritance (အမွေဆက်ခံခြင်း) သဘောတရားမှာ အများဆုံး သုံးပါတယ်။</p>
+            </section>
+
+            <!-- Slide 35: 9. Object.create() Example -->
+            <section data-auto-animate>
+                <h2>9. Object.create() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+const animal = {
+    type: "Animal",
+    makeSound: function() { console.log("Some sound"); }
+};
+
+// animal ကို prototype အနေနဲ့ယူပြီး dog ကိုတည်ဆောက်
+const dog = Object.create(animal); 
+dog.bark = function() { console.log("Woof!"); };
+
+dog.bark(); // "Woof!"
+dog.makeSound(); // "Some sound" (animal ဆီက ရလာသည်)
+console.log(dog.type); // "Animal"
+                </code></pre>
+            </section>
+
+            <!-- Slide 36: Prototype Basics -->
+            <section>
+                <h2>Prototype ဆိုတာဘာလဲ? (အတိုချုပ်)</h2>
+                <div class="info-box">
+                    <p>JavaScript Object တိုင်းမှာ <strong>Prototype</strong> ဆိုတဲ့ နောက်ကွယ်က Object လေး ချိတ်ဆက်ပါလာပါတယ်။ ကိုယ့်ဆီမှာ မရှိတဲ့ Property/Method ကို လိုချင်ရင် အဲ့ဒီ Prototype ဆီကနေ လှမ်းယူသုံးစွဲပါတယ်။</p>
+                </div>
+            </section>
+
+            <!-- Slide 37: 10. Object.defineProperty() Intro -->
+            <section data-auto-animate>
+                <h2>10. Object.defineProperty()</h2>
+                <p>Object တစ်ခုထဲကို Property အသစ်ထည့်တာ (သို့) ရှိပြီးသားကို ပြင်တာ လုပ်ပေးပါတယ်။ ထူးခြားချက်ကတော့ သူ့ရဲ့ <strong>Property Descriptors</strong> တွေကိုပါ အသေးစိတ် ထိန်းချုပ်လို့ ရတာပါ။</p>
+            </section>
+
+            <!-- Slide 38: Property Descriptors -->
+            <section data-auto-animate>
+                <h2>Property Descriptors များ</h2>
+                <ul>
+                    <li><strong>value:</strong> တန်ဖိုး</li>
+                    <li><strong>writable:</strong> နောက်ပိုင်း Value ပြင်ခွင့်ပေးမလား? (true/false)</li>
+                    <li><strong>enumerable:</strong> Loop ပတ်ရင် ပါလာမလား? (true/false)</li>
+                    <li><strong>configurable:</strong> ဖျက်ခွင့်ပေးမလား? (true/false)</li>
+                </ul>
+            </section>
+
+            <!-- Slide 39: 10. Object.defineProperty() Example -->
+            <section>
+                <h2>10. Object.defineProperty() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+const user = {};
+
+Object.defineProperty(user, "id", {
+    value: 999,
+    writable: false,      // ပြင်လို့မရအောင် ပိတ်ထားသည်
+    enumerable: true,
+    configurable: false   // ဖျက်လို့မရအောင် ပိတ်ထားသည်
+});
+
+user.id = 1000; // ပြင်မရပါ
+console.log(user.id); // 999
+                </code></pre>
+            </section>
+
+            <!-- Slide 40: 11. Object.defineProperties() Intro -->
+            <section data-auto-animate>
+                <h2>11. Object.defineProperties()</h2>
+                <p>Property တစ်ခုတည်း မဟုတ်ဘဲ <strong>များစွာသော Properties တွေကို တစ်ပြိုင်နက်တည်း</strong> အသေးစိတ် ထိန်းချုပ်ပြီး ထည့်သွင်းချင်တဲ့အခါ သုံးပါတယ်။</p>
+            </section>
+
+            <!-- Slide 41: 11. Object.defineProperties() Example -->
+            <section data-auto-animate>
+                <h2>11. Object.defineProperties() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+const product = {};
+
+Object.defineProperties(product, {
+    name: {
+        value: "Laptop",
+        writable: true
+    },
+    price: {
+        value: 1500,
+        writable: false // စျေးနှုန်း ပြင်ခွင့် မပေးပါ
+    }
+});
+                </code></pre>
+            </section>
+
+            <!-- Slide 42: 12. Object.getPrototypeOf() -->
+            <section>
+                <h2>12. Object.getPrototypeOf()</h2>
+                <p>Object တစ်ခုရဲ့ Prototype (မူရင်း ဆင်းသက်လာတဲ့ Object) က ဘာလဲဆိုတာကို လှမ်းကြည့်တဲ့ Method ဖြစ်ပါတယ်။</p>
+                <pre class="fragment"><code class="language-javascript">
+const protoObj = { greeting: "Hello" };
+const obj = Object.create(protoObj);
+
+const myProto = Object.getPrototypeOf(obj);
+
+console.log(myProto === protoObj); // true
+console.log(myProto.greeting); // "Hello"
+                </code></pre>
+            </section>
+
+            <!-- Slide 43: 13. Object.setPrototypeOf() -->
+            <section>
+                <h2>13. Object.setPrototypeOf()</h2>
+                <p>Object တစ်ခုရဲ့ Prototype ကို Dynamic ပြောင်းလဲချင်တဲ့အခါ သုံးပါတယ်။ (Performance ကျဆင်းစေနိုင်လို့ လက်တွေ့မှာ သုံးလေ့မရှိပါ။)</p>
+                <pre class="fragment"><code class="language-javascript">
+const bird = { fly: true };
+const penguin = { swim: true };
+
+// penguin ရဲ့ prototype အဖြစ် bird ကို သတ်မှတ်
+Object.setPrototypeOf(penguin, bird);
+
+console.log(penguin.fly); // true (bird ဆီက ရလာသည်)
+                </code></pre>
+            </section>
+
+            <!-- Slide 44: 14. Object.hasOwn() Intro -->
+            <section data-auto-animate>
+                <h2>14. Object.hasOwn()</h2>
+                <p>Object ထဲမှာ သတ်မှတ်ထားတဲ့ Key အမှန်တကယ် ရှိ/မရှိ စစ်ဆေးပေးပါတယ်။ (Prototype Chain ထဲက ပါလာတဲ့ Key တွေကိုတော့ ရှိတယ်လို့ မသတ်မှတ်ပါဘူး။)</p>
+            </section>
+
+            <!-- Slide 45: hasOwn() vs hasOwnProperty() -->
+            <section data-auto-animate>
+                <h2>hasOwn() vs hasOwnProperty()</h2>
+                <div class="info-box">
+                    <p>အရင်က <code>obj.hasOwnProperty('key')</code> ကို သုံးပါတယ်။</p>
+                    <p>ယခုအခါ ES2022 ကစပြီး ပိုမိုလုံခြုံစိတ်ချရတဲ့ <code>Object.hasOwn(obj, 'key')</code> ကို အစားထိုး အသုံးပြုရန် တိုက်တွန်းလာကြပါတယ်။</p>
+                </div>
+            </section>
+
+            <!-- Slide 46: 14. Object.hasOwn() Example -->
+            <section>
+                <h2>14. Object.hasOwn() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+const person = { name: "Nyi Nyi" };
+
+console.log(Object.hasOwn(person, "name")); // true
+console.log(Object.hasOwn(person, "age"));  // false
+
+// toString ဆိုတာ Object ရဲ့ Prototype ကနေပါလာတာပါ
+// ဒါကြောင့် ကိုယ်ပိုင် မဟုတ်တဲ့အတွက် false ပြပါတယ်
+console.log(Object.hasOwn(person, "toString")); // false
+                </code></pre>
+            </section>
+
+            <!-- Slide 47: 15. Object.fromEntries() Intro -->
+            <section data-auto-animate>
+                <h2>15. Object.fromEntries()</h2>
+                <p>Array (သို့) Map ထဲမှာရှိတဲ့ <code>[Key, Value]</code> အတွဲလေးတွေကို <strong>Object တစ်ခုအဖြစ် ပြန်ပြောင်းပေးတဲ့</strong> Method ဖြစ်ပါတယ်။</p>
+                <p class="fragment"><span class="hl">Object.entries() ရဲ့ ပြောင်းပြန်</span> လို့ မှတ်ယူနိုင်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 48: 15. Object.fromEntries() Example -->
+            <section data-auto-animate>
+                <h2>15. Object.fromEntries() ဥပမာ</h2>
+                <pre><code class="language-javascript">
+// Array of key-value pairs
+const entriesArr = [
+    ["name", "Bo Bo"],
+    ["age", 28]
+];
+
+// Array မှ Object သို့ ပြောင်းခြင်း
+const userObj = Object.fromEntries(entriesArr);
+
+console.log(userObj); 
+// Output: { name: 'Bo Bo', age: 28 }
+                </code></pre>
+            </section>
+
+            <!-- Slide 49: Best Practices -->
+            <section>
+                <h2><i class="fa-solid fa-star"></i> အကောင်းဆုံး အသုံးပြုနည်းများ</h2>
+                <ul>
+                    <li class="fragment">Data တွေ ခွဲထုတ်ဖို့ <strong>keys(), values(), entries()</strong> ကို တွင်တွင်ကျယ်ကျယ် အသုံးပြုပါ။</li>
+                    <li class="fragment">Object တွေကို ပွားချင်ရင် <code>Object.assign()</code> ထက် Spread Operator (<code>{...obj}</code>) ကို ပိုသုံးပါ။</li>
+                    <li class="fragment">လုံခြုံရေးအရ Data တွေ ပြင်မရစေချင်ရင် <code>Object.freeze()</code> လုပ်ဖို့ မမေ့ပါနဲ့။</li>
+                    <li class="fragment">Property ရှိမရှိ စစ်ဆေးရင် <code>Object.hasOwn()</code> က အကောင်းဆုံး ဖြစ်ပါတယ်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 50: Thank You -->
+            <section data-transition="zoom">
+                <h1>ကျေးဇူးတင်ပါသည်</h1>
+                <h3>Q & A Session</h3>
+                <p style="margin-top: 40px;">
+                    <i class="fa-solid fa-code" style="font-size: 50px; color: var(--primary-color)"></i>
+                </p>
+                <p>Happy Coding with JavaScript!</p>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+    <!-- Reveal.js Plugins (Highlight.js included for code formatting) -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/highlight.js"></script>
+    
+    <script>
+        // Initialize RevealJS
+        Reveal.initialize({
+            width: 1280,            // Presentation width
+            height: 800,            // Presentation height
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 2.0,
+            controls: true,         // Arrow controls
+            progress: true,         // Progress bar
+            center: true,           // Center slides vertically
+            hash: true,             // Add slide number to URL hash
+            transition: 'slide',    // none/fade/slide/convex/concave/zoom
+            backgroundTransition: 'fade',
+            plugins: [ RevealHighlight ]
+        });
+    </script>
+</body>
+</html>
